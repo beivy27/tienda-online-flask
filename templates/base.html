@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Tienda Online</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+    {% if session.get('id_usuario') %}
+    <nav class="navbar">
+        <div class="nav-left">
+            <a href="{{ url_for('productos_mysql') }}">Productos</a>
+            <a href="{{ url_for('clientes_mysql') }}">Clientes</a>
+            <a href="{{ url_for('usuarios_mysql') }}">Usuarios</a>
+            <a href="{{ url_for('relaciones') }}">Relaciones</a>
+        </div>
+        <div class="nav-right">
+            <span>{{ session.get('nombre') }}</span>
+            <a href="{{ url_for('logout') }}" class="btn btn-danger">Salir</a>
+        </div>
+    </nav>
+    {% endif %}
+
+    <div class="container">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="alert alert-{{ category }}">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+        {% block content %}{% endblock %}
+    </div>
+</body>
+</html>

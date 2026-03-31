@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>Editar Producto</h1>
+
+<form method="POST" class="form-box">
+    <label>Nombre</label>
+    <input type="text" name="nombre" value="{{ producto.nombre }}" required>
+
+    <label>Descripción</label>
+    <input type="text" name="descripcion" value="{{ producto.descripcion }}" required>
+
+    <label>Precio</label>
+    <input type="number" step="0.01" name="precio" value="{{ producto.precio }}" required>
+
+    <label>Stock</label>
+    <input type="number" name="stock" value="{{ producto.stock }}" required>
+
+    <button type="submit" class="btn btn-primary">Actualizar</button>
+    <a href="{{ url_for('productos_mysql') }}" class="btn btn-secondary">Cancelar</a>
+</form>
+{% endblock %}

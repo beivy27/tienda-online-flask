@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>Lista de Productos</h1>
+
+<div class="actions">
+    <a href="{{ url_for('agregar_producto_mysql') }}" class="btn btn-primary">Nuevo Producto</a>
+</div>
+
+<table>
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Nombre</th>
+            <th>Descripción</th>
+            <th>Precio</th>
+            <th>Stock</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for producto in productos %}
+        <tr>
+            <td>{{ producto.id_producto }}</td>
+            <td>{{ producto.nombre }}</td>
+            <td>{{ producto.descripcion }}</td>
+            <td>{{ producto.precio }}</td>
+            <td>{{ producto.stock }}</td>
+            <td>
+                <a href="{{ url_for('editar_producto_mysql', id=producto.id_producto) }}" class="btn btn-warning">Editar</a>
+                <a href="{{ url_for('eliminar_producto_mysql', id=producto.id_producto) }}" class="btn btn-danger" onclick="return confirm('¿Eliminar producto?')">Eliminar</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

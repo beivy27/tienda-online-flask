@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>Relación de Tablas</h1>
+
+<table>
+    <thead>
+        <tr>
+            <th>Factura</th>
+            <th>Fecha</th>
+            <th>Cliente</th>
+            <th>Usuario</th>
+            <th>Producto</th>
+            <th>Cantidad</th>
+            <th>Precio Unitario</th>
+            <th>Subtotal</th>
+            <th>Total Factura</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for fila in datos %}
+        <tr>
+            <td>{{ fila.id_factura }}</td>
+            <td>{{ fila.fecha }}</td>
+            <td>{{ fila.cliente }}</td>
+            <td>{{ fila.usuario }}</td>
+            <td>{{ fila.producto }}</td>
+            <td>{{ fila.cantidad }}</td>
+            <td>{{ fila.precio_unitario }}</td>
+            <td>{{ fila.subtotal }}</td>
+            <td>{{ fila.total }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

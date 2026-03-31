@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>Nuevo Usuario</h1>
+
+<form method="POST" class="form-box">
+    <label>Nombre</label>
+    <input type="text" name="nombre" required>
+
+    <label>Correo</label>
+    <input type="email" name="mail" required>
+
+    <label>Contraseña</label>
+    <input type="text" name="password" required>
+
+    <button type="submit" class="btn btn-primary">Guardar</button>
+    <a href="{{ url_for('usuarios_mysql') }}" class="btn btn-secondary">Cancelar</a>
+</form>
+{% endblock %}

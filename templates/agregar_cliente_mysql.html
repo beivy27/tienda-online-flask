@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>Nuevo Cliente</h1>
+
+<form method="POST" class="form-box">
+    <label>Nombre</label>
+    <input type="text" name="nombre" required>
+
+    <label>Apellido</label>
+    <input type="text" name="apellido" required>
+
+    <label>Correo</label>
+    <input type="email" name="correo" required>
+
+    <label>Teléfono</label>
+    <input type="text" name="telefono">
+
+    <label>Dirección</label>
+    <input type="text" name="direccion">
+
+    <button type="submit" class="btn btn-primary">Guardar</button>
+    <a href="{{ url_for('clientes_mysql') }}" class="btn btn-secondary">Cancelar</a>
+</form>
+{% endblock %}
